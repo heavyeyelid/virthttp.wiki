@@ -4,7 +4,7 @@ The API is accessed by making HTTP requests to an endpoint URL, in which GET, PO
 The default base URL for all the HTTP endpoints is:
 > http://$hostname:$port/libvirt/
 
-`$hostname` and `$port` beeing the address and port of the Web API server
+`$hostname` and `$port` being the address and port of the Web API server
 
 # Requests
 Requests must be sent over HTTP with any payload formatted in JSON. All requests must include both `X-AUTH-KEY` and `X-AUTH-USERNAME` headers to authenticate. Requests that use `X-AUTH-USER-SERVICE-KEY` can use that instead of the Auth-Key and Auth-Username headers.
