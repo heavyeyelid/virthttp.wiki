@@ -2,7 +2,7 @@
 The API is accessed by making HTTP requests to an endpoint URL, in which GET, POST, PUT, PATCH, and DELETE methods dictate how you interact with the information available.
 
 The default base URL for all the HTTP endpoints is:
-> http://$hostname:$port/libvirt/
+> `http://$hostname:$port/libvirt/`
 
 `$hostname` and `$port` being the address and port of the Web API server
 
@@ -16,21 +16,25 @@ Requests must be sent over HTTP with any payload formatted in JSON. All requests
 | Username | X-Auth-Username | Username associated with a user of group libvirt and kvm |
 | User Service Key | X-Auth-User-Service-Key | Special API key good for restricted set of endpoints |
 
-### Example request
+## Example request
 Requests generally formatted as follows:
-> GET obect/:object_id
+> `GET obect/:object_id`
 
-#### Auth-Username cURL _(example)_
-> `curl -X GET "http://127.0.0.1:8081/libvirt/domains/14" \` \
-> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`-H "Content-Type:application/json" \` \
-> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`-H "X-Auth-Key:1234567893feefc5f0q5000bfo0c38d90bbeb" \` \
-> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`-H "X-Auth-Username:smith"`
+### Auth-Username cURL _(example)_
+```bash
+curl -X GET "http://127.0.0.1:8081/libvirt/domains/14" \
+     -H "Content-Type:application/json" \
+     -H "X-Auth-Key:1234567893feefc5f0q5000bfo0c38d90bbeb" \
+     -H "X-Auth-Username:smith"`
+```
 
-#### User-Service cURL _(example)_
-> `curl -X GET "http://127.0.0.1:8081/libvirt/domains/14" \` \
-> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`-H "Content-Type:application/json" \` \
-> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`-H "X-Auth-Key:1234567893feefc5f0q5000bfo0c38d90bbeb" \` \
-> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`-H "X-Auth-User-Service-Key:v1.0-e24fd090c02efcfecb4de8f4ff24...`"
+### User-Service cURL _(example)_
+```bash
+curl -X GET "http://127.0.0.1:8081/libvirt/domains/14" \
+     -H "Content-Type:application/json" \
+     -H "X-Auth-Key:1234567893feefc5f0q5000bfo0c38d90bbeb" \
+     -H "X-Auth-User-Service-Key:v1.0-e24fd090c02efcfecb4de8f4ff24..."
+```
 
 # Responses
 ## Format
@@ -40,25 +44,41 @@ An error object will contain an integer `CODE` field and a `MESSAGE`
 
 Date fields will always be in UTC ISO-8601 format, including microseconds.
 
-#### Success Response _(example)_
-> `{` \
-> &nbsp;&nbsp;`"result": {` \
-> &nbsp;&nbsp;&nbsp;&nbsp;`"id":"42",` \
-> &nbsp;&nbsp;&nbsp;&nbsp;`"name":"debian-vm",` \
-> &nbsp;&nbsp;&nbsp;&nbsp;`"...":"..."` \
-> &nbsp;&nbsp;`},` \
-> &nbsp;&nbsp;`"success": true,` \
-> &nbsp;&nbsp;`"errors": [],` \
-> &nbsp;&nbsp;`"messages": []` \
-> `}`
+### Success Response _(example)_
+```json
+{
+  "results": [
+    {
+      "uuid": "4dea22b3-1d52-d8f3-2516-782e98ab3fa0",
+      "name": "debian-vm",
+      "...": "..."
+    },
+    {
+      "uuid": "fa8e1003-1f3f-4a92-a829-66dd523a68f5",
+      "name": "manjaro",
+      "...": "..."
+    }
+  ],
+  "success": true,
+  "errors": [],
+  "messages": []
+}
+```
 
-#### Error Response _(example)_
-> `{` \
-> &nbsp;&nbsp;`"result": null,` \
-> &nbsp;&nbsp;`"success": false,` \
-> &nbsp;&nbsp;`"errors": [{"code":42,"message":"Invalid or missing domain."}],` \
-> &nbsp;&nbsp;`"messages": []` \
-> `}`
+### Error Response _(example)_
+```json
+{
+  "results": [],
+  "success": false,
+  "errors": [
+    {
+      "code": 42,
+      "message": "Invalid or missing domain."
+    }
+  ],
+  "messages": []
+}
+```
 
 # Domains
 A Domain is a virtual machine on host
@@ -69,28 +89,78 @@ List, search, sort, and filter your domains
 ### Optional parameters
 | Name _type_ | Description _example_ | Constraints |
 | ----------- | --------------------- | ----------- |
-| name _string_ | Domain common name _debian-vm_ | max-length: 253 |
-| id _number_ | Domain identifier _42_ | max value: 65535 |
+| name _string_ | Domain common name _debian-vm_ | max length: 253 |
 | uuid _string_ | Domain unique identifier _4dea22b3-1d52-d8f3-2516-782e98ab3fa0_ | length: 32 characters |
 | state _number_ | Domain state _1_ | valid values:<br/>0: no state,<br/>1: running,<br/>2: blocked on resource,<br/>3: paused by user,<br/>4: being shut down,<br/>5: shut off, 6: crashed,<br/>7:suspended by guest power management |
 #### cURL _(example)_
-> `curl -X GET "http://127.0.0.1:8081/libvirt/domains?name=debian-vm&state=1 \` \
-> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`-H "Content-Type:application/json" \` \
-> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`-H "X-Auth-Key:1234567893feefc5f0q5000bfo0c38d90bbeb" \` \
-> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`-H "X-Auth-Username:smith"`
+```bash
+curl -X GET "http://127.0.0.1:8081/libvirt/domains?name=debian-vm&state=1" \
+     -H "Content-Type:application/json" \
+     -H "X-Auth-Key:1234567893feefc5f0q5000bfo0c38d90bbeb" \
+     -H "X-Auth-Username:smith"
+```
 
 ## Create Domain
 #### cURL _(example)_
-> `curl -X GET "http://127.0.0.1:8081/libvirt/domains \` \
-> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`-H "Content-Type:application/json" \` \
-> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`-H "X-Auth-Key:1234567893feefc5f0q5000bfo0c38d90bbeb" \` \
-> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`-H "X-Auth-Username:smith" \` \
-> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`--data '{"name":"fedora-vm","os":"Linux"}'`
+```bash
+curl -X POST "http://127.0.0.1:8081/libvirt/domains" \
+     -H "Content-Type:application/json" \
+     -H "X-Auth-Key:1234567893feefc5f0q5000bfo0c38d90bbeb" \
+     -H "X-Auth-Username:smith" \
+     --data '{"name":"fedora-vm","os":"Linux"}'
+```
 
 ## Domains Details
 > `GET domains/:identifier`
 #### cURL _(example)_
-> `curl -X GET "http://127.0.0.1:8081/libvirt/domains/4dea22b3-1d52-d8f3-2516-782e98ab3fa0" \` \
-> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`-H "Content-Type:application/json" \` \
-> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`-H "X-Auth-Key:1234567893feefc5f0q5000bfo0c38d90bbeb" \` \
-> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`-H "X-Auth-Username:smith"`
+```bash
+curl -X GET "http://127.0.0.1:8081/libvirt/domains/4dea22b3-1d52-d8f3-2516-782e98ab3fa0" \
+     -H "Content-Type:application/json" \
+     -H "X-Auth-Key:1234567893feefc5f0q5000bfo0c38d90bbeb" \
+     -H "X-Auth-Username:smith"
+```
+
+## Manage domains
+> `PATCH domains/:identifier`
+### cURL _(example: shutdown)_
+```bash
+curl -X PATCH "http://127.0.0.1:8081/libvirt/domains/by-name/debian-vm" \
+     -H "Content-Type:application/json" \
+     -H "X-Auth-Key:1234567893feefc5f0q5000bfo0c38d90bbeb" \
+     -H "X-Auth-Username:smith" \
+     --data '{"status":5'
+```
+#### Success response _(example)_
+```json
+{
+  "results": [
+    {
+      "name":"debian-vm",
+      "uuid":"4dea22b3-1d52-d8f3-2516-782e98ab3fa0",
+      "status": 5
+    }
+  ],
+  "success": true,
+  "errors": [],
+  "messages": [
+    {
+      "status": "Domain is shutting down"
+    }
+  ]
+}
+```
+
+#### Error response _(example)_
+```json
+{
+  "results": [],
+  "success": false,
+  "errors": [
+    {
+      "code": 201,
+      "message": "Domain is not running"
+    }
+  ],
+  "messages": []
+}
+```
