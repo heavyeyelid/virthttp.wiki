@@ -25,7 +25,7 @@ Requests generally formatted as follows:
 curl -X GET "http://127.0.0.1:8081/libvirt/domains/14" \
      -H "Content-Type:application/json" \
      -H "X-Auth-Key:1234567893feefc5f0q5000bfo0c38d90bbeb" \
-     -H "X-Auth-Username:smith"`
+     -H "X-Auth-Username:smith"
 ```
 
 ### User-Service cURL _(example)_
