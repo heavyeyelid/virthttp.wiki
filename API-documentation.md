@@ -92,6 +92,11 @@ List, search, sort, and filter your domains
 | name _string_ | Domain common name _debian-vm_ | max length: 253 |
 | uuid _string_ | Domain unique identifier _4dea22b3-1d52-d8f3-2516-782e98ab3fa0_ | length: 32 characters |
 | state _number_ | Domain state _1_ | valid values:<br/>0: no state,<br/>1: running,<br/>2: blocked on resource,<br/>3: paused by user,<br/>4: being shut down,<br/>5: shut off, 6: crashed,<br/>7:suspended by guest power management |
+| active _boolean_ | Activity specifier | _true_ or _false_ |
+| persistent _boolean_ | Persistence specifier | _true_ or _false_ |
+| managed_save _boolean_ | Save management policy specifier | _true_ or _false_ |
+| has_snapshot _boolean_ | Snaphshot policy specifier | _true_ or _false_ |
+
 #### cURL _(example)_
 ```bash
 curl -X GET "http://127.0.0.1:8081/libvirt/domains?name=debian-vm&state=1" \
