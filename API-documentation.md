@@ -133,7 +133,7 @@ curl -X PATCH "http://127.0.0.1:8081/libvirt/domains/by-name/debian-vm" \
      -H "Content-Type:application/json" \
      -H "X-Auth-Key:1234567893feefc5f0q5000bfo0c38d90bbeb" \
      -H "X-Auth-Username:smith" \
-     --data '{"status":5'
+     --data '{"status":5}'
 ```
 #### Success response _(example)_
 ```json
