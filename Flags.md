@@ -1,4 +1,4 @@
-# Power management Flags
+# Power management flags
 
 | Action	| Flags	|
 | ------	| -----	|
