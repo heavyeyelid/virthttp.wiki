@@ -149,9 +149,9 @@ curl -X GET "http://127.0.0.1:8081/libvirt/domains/4dea22b3-1d52-d8f3-2516-782e9
 }
 ```
 
-See https://github.com/ShinoYasx/HeavyEyelid/wiki/Flags#power-management-flags for list of Power Management Flags
+For flags, see [Power management flags](https://github.com/ShinoYasx/HeavyEyelid/wiki/Flags#power-management-flags).
 
-If no flags specified, using _DEFAULT_
+If no flags specified, using _DEFAULT_.
 
 #### $ACTION values _(according to virsh)_
 
