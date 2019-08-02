@@ -149,6 +149,8 @@ curl -X GET "http://127.0.0.1:8081/libvirt/domains/4dea22b3-1d52-d8f3-2516-782e9
 }
 ```
 
+See https://github.com/ShinoYasx/HeavyEyelid/wiki/Flags#power-management-flags for list of Power Management Flags
+
 If no flags specified, using _DEFAULT_
 
 #### $ACTION values _(according to virsh)_
@@ -162,8 +164,6 @@ If no flags specified, using _DEFAULT_
 | reset				| Reset a domain	|
 | suspend			| Suspend (pause) a domain	|
 | resume				| Resume (unpause)	|
-
-//TODO Flags references
 
 ### cURL _(example: start)_
 
@@ -183,7 +183,7 @@ curl -X PATCH "http://127.0.0.1:8081/libvirt/domains/by-name/debian-vm" \
   "errors": [],
   "messages": [
     {
-      "status": "Domain is shutting down"
+      "start": "Domain started"
     }
   ]
 }
