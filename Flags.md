@@ -1,4 +1,5 @@
-# Power management flags
+# Domains
+## Power management flags
 
 | Action	| Flags	|
 | ------	| -----	|
@@ -9,5 +10,7 @@
 | shutdown	| _default, acpi\_power\_btn, guest_agent, initctl, signal, paravirt_	|
 | start	| _none, paused, autodestroy, bypass\_cache, force_boot, validate_	|
 | suspend	| _N/A_	|
+
+These flags can be a _string_, or an _array of strings_ to combine flags.
 
 N.B. : If wrong flag specified, API will return an "Invalid flag" error.
