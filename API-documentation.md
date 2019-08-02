@@ -118,6 +118,7 @@ curl -X POST "http://127.0.0.1:8081/libvirt/domains" \
 ## Domains Details
 > `GET domains/:identifier`
 #### cURL _(example)_
+
 ```bash
 curl -X GET "http://127.0.0.1:8081/libvirt/domains/4dea22b3-1d52-d8f3-2516-782e98ab3fa0" \
      -H "Content-Type:application/json" \
@@ -127,24 +128,57 @@ curl -X GET "http://127.0.0.1:8081/libvirt/domains/4dea22b3-1d52-d8f3-2516-782e9
 
 ## Manage domains
 > `PATCH domains/:identifier`
-### cURL _(example: shutdown)_
+
+### Power management _(JSon grammar)_
+```json
+[
+  {
+    "power_mgt": "$VALUE"
+  }
+]
+```
+
+**$VALUE** can be a _string_ (see **$ACTION values**) or a _JSon Object_ :
+
+```json
+{
+  "$VALUE": {
+    "request": "$ACTION",
+    "type": "$FLAGS"
+  }
+}
+```
+
+If no flags specified, using _DEFAULT_
+
+#### $ACTION values _(according to virsh)_
+
+| Value _(string)_	| Action		|
+| ------------------	| ----------	|
+| start				| Start a (previously defined) inactive domain |
+| shutdown			| Gracefully shutdown a domain |
+| destroy			| Destroy (stop) a domain |
+| reboot				| Reboot a domain |
+| reset				| Reset a domain	|
+| suspend			| Suspend (pause) a domain	|
+| resume				| Resume (unpause)	|
+
+//TODO Flags references
+
+### cURL _(example: start)_
+
 ```bash
 curl -X PATCH "http://127.0.0.1:8081/libvirt/domains/by-name/debian-vm" \
      -H "Content-Type:application/json" \
      -H "X-Auth-Key:1234567893feefc5f0q5000bfo0c38d90bbeb" \
      -H "X-Auth-Username:smith" \
-     --data '[{"status":5}]'
+     --data '[{"power_mgt":{"request":"start", "type":"ACPI_POWER_BTN"}}]'
 ```
+
 #### Success response _(example)_
 ```json
 {
-  "results": [
-    {
-      "name":"debian-vm",
-      "uuid":"4dea22b3-1d52-d8f3-2516-782e98ab3fa0",
-      "status": 5
-    }
-  ],
+  "results": [],
   "success": true,
   "errors": [],
   "messages": [
@@ -163,7 +197,7 @@ curl -X PATCH "http://127.0.0.1:8081/libvirt/domains/by-name/debian-vm" \
   "errors": [
     {
       "code": 201,
-      "message": "Domain is not running"
+      "message": "Domain is already active"
     }
   ],
   "messages": []
