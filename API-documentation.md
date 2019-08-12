@@ -123,6 +123,7 @@ curl -X POST "http://127.0.0.1:8081/libvirt/domains" \
      -H "X-Auth-Username:smith" \
      --data '{"name":"fedora-vm","os":"Linux"}'
 ```
+You may also send in an array of domains to be created
 
 ## Domains Details
 > `GET domains/:identifier`
@@ -138,7 +139,7 @@ curl -X GET "http://127.0.0.1:8081/libvirt/domains/4dea22b3-1d52-d8f3-2516-782e9
 ## Manage domains
 > `PATCH domains/:identifier`
 
-### Power management _(JSon grammar)_
+### Power management _(JSON grammar)_
 ```json
 [
   {
@@ -147,7 +148,7 @@ curl -X GET "http://127.0.0.1:8081/libvirt/domains/4dea22b3-1d52-d8f3-2516-782e9
 ]
 ```
 
-**$VALUE** can be a _string_ (see **$ACTION values**) or a _JSon Object_ :
+**$VALUE** can be a _string_ (see **$ACTION values**) or a _JSON Object_ :
 
 ```json
 {
