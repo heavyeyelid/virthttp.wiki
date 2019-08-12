@@ -106,6 +106,15 @@ curl -X GET "http://127.0.0.1:8081/libvirt/domains?name=debian-vm&state=1" \
 ```
 
 ## Create Domain
+with user-provided XML
+```bash
+curl -X POST "http://127.0.0.1:8081/libvirt/domains" \
+     -H "Content-Type:application/json" \
+     -H "X-Auth-Key:1234567893feefc5f0q5000bfo0c38d90bbeb" \
+     -H "X-Auth-Username:smith" \
+     --data '"<domain>...</domain>"'
+```
+with auto-generated XML (not implemented)
 #### cURL _(example)_
 ```bash
 curl -X POST "http://127.0.0.1:8081/libvirt/domains" \
