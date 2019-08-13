@@ -6,6 +6,7 @@
 | 0          | Syntax error |
 | 1          | Bad X-Auth-Key |
 | 2          | Bad URL |
+| 3          | Bad request |
 | 122        | Bad action |
 | 123        | Unknown action |
 
