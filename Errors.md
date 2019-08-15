@@ -21,10 +21,7 @@
 
 | Error code | Description |
 | ---------- | ----------- |
-| 100        | Cannot find domain with a such name |
-| 101        | Cannot find domain with a such UUID |
-| 102        | No UUID specified |
-| 103        | No name specified |
+| 100        | Cannot find specified object |
 | 105        | Failed to create domain |
 | 200        | Could not shut down the domain |
 | 201        | Domain is not running |
