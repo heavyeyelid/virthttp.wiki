@@ -17,13 +17,15 @@ N.B. : If wrong flag specified, API will return an "Invalid flag" error.
 
 ## Status flags
 
-| Flag | Corresponding integer | Description |
-| ---- | --------------------- | ------------ |
-| No State | 0 | no state |
-| Running | 1 | the domain is running |
-| Blocked | 2 | the domain is blocked on resource |
-| Paused | 3 | the domain is paused by user |
-| Shutting down | 4 | the domain is being shut down |
-| Shutoff | 5 | the domain is shut off |
-| Crashed | 6 | the domain is crashed |
-| Power Management Suspended  | 7 | the domain is suspended by guest power management |
+| Flag | Desctription | Selector string |
+| ---- | ------------ | --------------- |
+| No State | no state | _N/A_ |
+| Running | the domain is running | running |
+| Blocked | the domain is blocked on resource | _N/A_ |
+| Paused | the domain is paused by user | paused |
+| Shutting down | the domain is being shut down | _N/A_ |
+| Shutoff | the domain is shut off | shutoff |
+| Crashed | the domain is crashed | _N/A_ |
+| Power Management Suspended | the domain is suspended by guest power management | _N/A_ |
+
+N.B. : Libvirt does not provide a selector flag for each possible status, but does provide a catch-all _other_ for the selector flags not provided. HE wraps this directly and so will only accept the same selectors as libvirt, being _running_, _shutoff_, _paused_, and _other_.
