@@ -218,3 +218,17 @@ _N.B. : In this example, the array is useless, it serves only for example purpos
   "messages": []
 }
 ```
+
+## Delete domains
+
+> `DELETE domains/:identifier_type/:identifier:options`
+
+The request can contain embedded args to specify options. See [Delete flags](https://github.com/ShinoYasx/HeavyEyelid/wiki/Flags#delete-flags). These options may be required, e.g.: if your domain has NVRAM, you have to specify if you want to keep the NVRAM file or delete it.
+
+### cURL _(example)_
+```bash
+curl -X PATCH "http://127.0.0.1:8081/libvirt/domains/by-name/debian-vm?options=keep_nvram" \
+     -H "Content-Type:application/json" \
+     -H "X-Auth-Key:1234567893feefc5f0q5000bfo0c38d90bbeb" \
+     -H "X-Auth-Username:smith"
+```
