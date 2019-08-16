@@ -85,7 +85,7 @@ A Domain is a virtual machine on a host. It can be characterized by a **name** (
 
 ## List Domains
 List, search, sort, and filter your domains
-> `GET domains`
+> `GET domains:flags`
 ### Optional parameters
 
 | Name _type_ | Description _example_ | Constraints |
@@ -95,6 +95,8 @@ List, search, sort, and filter your domains
 | persistent _boolean_ | Persistence specifier | _true_ or _false_ |
 | managed_save _boolean_ | Save management policy specifier | _true_ or _false_ |
 | has_snapshot _boolean_ | Snaphshot policy specifier | _true_ or _false_ |
+
+N.B. : Flags can be composed with a comma `,` e.g. : _?flag=val1,val2_
 
 #### cURL _(example)_
 ```bash
@@ -126,10 +128,12 @@ You may also send in an array of domains to be created
 
 ## Domains Details
 > `GET domains/:identifier_type/:identifier`
+
+**:identifier_type** can be _by-name_ or _by-uuid_
 #### cURL _(example)_
 
 ```bash
-curl -X GET "http://127.0.0.1:8081/libvirt/domains/by_uuid/4dea22b3-1d52-d8f3-2516-782e98ab3fa0" \
+curl -X GET "http://127.0.0.1:8081/libvirt/domains/by-uuid/4dea22b3-1d52-d8f3-2516-782e98ab3fa0" \
      -H "Content-Type:application/json" \
      -H "X-Auth-Key:1234567893feefc5f0q5000bfo0c38d90bbeb" \
      -H "X-Auth-Username:smith"
@@ -139,12 +143,12 @@ curl -X GET "http://127.0.0.1:8081/libvirt/domains/by_uuid/4dea22b3-1d52-d8f3-25
 > `PATCH domains/:identifier_type/:identifier`
 
 ### Power management _(JSON grammar)_
+
+The JSon data can be an _obect_ or an _array of objects_ if you need to compose multiple requests relating to this domain.
 ```json
-[
-  {
-    "power_mgt": "$VALUE"
-  }
-]
+{
+  "power_mgt": "$VALUE"
+}
 ```
 
 **$VALUE** can be a _string_ (see **$ACTION values**) or a _JSON Object_ :
@@ -183,6 +187,8 @@ curl -X PATCH "http://127.0.0.1:8081/libvirt/domains/by-name/debian-vm" \
      -H "X-Auth-Username:smith" \
      --data '[{"power_mgt":{"request":"start", "type":"ACPI_POWER_BTN"}}]'
 ```
+
+_N.B. : In this example, the array is useless, it serves only for example purposes._
 
 #### Success response _(example)_
 ```json
