@@ -38,7 +38,7 @@ curl -X GET "http://127.0.0.1:8081/libvirt/domains/by_uuid/14" \
 
 # Responses
 ## Format
-Each response is a JSON object. The data request is wrapped in the `RESULT` tag. If you have a response, it will always be within the `RESULT` field. We also include a `SUCCESS` flag, an array of porential `ERRORS`, and `MESSAGE` in the response. Some responses can have additional pagination info wrapped in the `RESULT_INFO`
+Each response is a JSON object. The data request is wrapped in the `RESULT` tag. If you have a response, it will always be within the `RESULT` field. We also include a `SUCCESS` flag, an array of potential `ERRORS`, and `MESSAGE` in the response. Some responses can have additional pagination info wrapped in the `RESULT_INFO`
 
 An error object will contain an integer `CODE` field and a `MESSAGE`
 
@@ -81,17 +81,16 @@ Date fields will always be in UTC ISO-8601 format, including microseconds.
 ```
 
 # Domains
-A Domain is a virtual machine on a host
+A Domain is a virtual machine on a host. It can be characterized by a **name** (max 253 characters _string_) or an **UUID** (_string_ of 32 characters separated by `-` : XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX)
 
 ## List Domains
 List, search, sort, and filter your domains
 > `GET domains`
 ### Optional parameters
+
 | Name _type_ | Description _example_ | Constraints |
 | ----------- | --------------------- | ----------- |
-| name _string_ | Domain common name _debian-vm_ | max length: 253 |
-| uuid _string_ | Domain unique identifier _4dea22b3-1d52-d8f3-2516-782e98ab3fa0_ | length: 32 characters |
-| state _number_ | Domain state _1_ | valid values:<br/>0: no state,<br/>1: running,<br/>2: blocked on resource,<br/>3: paused by user,<br/>4: being shut down,<br/>5: shut off, 6: crashed,<br/>7:suspended by guest power management |
+| state _number_ **or** _string_ | Domain state _Running_ | See [Status flags](https://github.com/ShinoYasx/HeavyEyelid/wiki/Flags#status-flags) |
 | active _boolean_ | Activity specifier | _true_ or _false_ |
 | persistent _boolean_ | Persistence specifier | _true_ or _false_ |
 | managed_save _boolean_ | Save management policy specifier | _true_ or _false_ |
@@ -99,14 +98,14 @@ List, search, sort, and filter your domains
 
 #### cURL _(example)_
 ```bash
-curl -X GET "http://127.0.0.1:8081/libvirt/domains?name=debian-vm&state=1" \
+curl -X GET "http://127.0.0.1:8081/libvirt/domains?state=running&has_snapshot=true" \
      -H "Content-Type:application/json" \
      -H "X-Auth-Key:1234567893feefc5f0q5000bfo0c38d90bbeb" \
      -H "X-Auth-Username:smith"
 ```
 
 ## Create Domain
-with user-provided XML
+### with user-provided XML
 ```bash
 curl -X POST "http://127.0.0.1:8081/libvirt/domains" \
      -H "Content-Type:application/json" \
@@ -114,7 +113,7 @@ curl -X POST "http://127.0.0.1:8081/libvirt/domains" \
      -H "X-Auth-Username:smith" \
      --data '"<domain>...</domain>"'
 ```
-with auto-generated XML (not implemented)
+### with auto-generated XML (not implemented)
 #### cURL _(example)_
 ```bash
 curl -X POST "http://127.0.0.1:8081/libvirt/domains" \
@@ -161,7 +160,7 @@ curl -X GET "http://127.0.0.1:8081/libvirt/domains/by_uuid/4dea22b3-1d52-d8f3-25
 
 For flags, see [Power management flags](https://github.com/ShinoYasx/HeavyEyelid/wiki/Flags#power-management-flags).
 
-If no flags are specified, using _DEFAULT_.
+If no flags are specified, using no flag.
 
 #### $ACTION values _(according to virsh)_
 
