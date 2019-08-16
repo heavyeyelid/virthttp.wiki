@@ -29,3 +29,12 @@ N.B. : If wrong flag specified, API will return an "Invalid flag" error.
 | Power Management Suspended | the domain is suspended by guest power management | _N/A_ |
 
 N.B. : Libvirt does not provide a selector flag for each possible status, but does provide a catch-all _other_ for the selector flags not provided. HE wraps this directly and so will only accept the same selectors as libvirt, being _running_, _shutoff_, _paused_, and _other_.
+
+## Delete flags
+
+| Flag | Desctription |
+| ---- | ------------ |
+| managed_save | Also remove any managed save |
+| snapshots_metadata | If last use of domain, then also remove any snapshot metadata |
+| nvram | Also remove any NVRAM file |
+| keep_nvram | Keep NVRAM file |
