@@ -96,7 +96,7 @@ List, search, sort, and filter your domains
 | managed_save _boolean_ | Save management policy specifier | _true_ or _false_ |
 | has_snapshot _boolean_ | Snaphshot policy specifier | _true_ or _false_ |
 
-N.B. : Flags can be composed with a comma `,` e.g. : _?flag=val1,val2_
+N.B. : Flags can be composed with a comma `,` e.g., _?flag=val1,val2_
 
 #### cURL _(example)_
 ```bash
@@ -223,7 +223,7 @@ _N.B. : In this example, the array is useless, it serves only for example purpos
 
 > `DELETE domains/:identifier_type/:identifier:options`
 
-The request can contain embedded args to specify options. See [Delete flags](https://github.com/ShinoYasx/HeavyEyelid/wiki/Flags#delete-flags). These options may be required, e.g.: if your domain has NVRAM, you have to specify if you want to keep the NVRAM file or delete it.
+The request can contain embedded args to specify options. See [Delete flags](https://github.com/ShinoYasx/HeavyEyelid/wiki/Flags#delete-flags). These options may be required, e.g., if your domain has NVRAM, you have to specify if you want to keep the NVRAM file or delete it.
 
 ### cURL _(example)_
 ```bash
