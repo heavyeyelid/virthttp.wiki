@@ -48,12 +48,14 @@ Date fields will always be in UTC ISO-8601 format, including microseconds.
 
 ```json
 {
-  "results": _Array of objects_,
-  "success": _boolean_,
-  "errors": _Array of $error_,
-  "messages": _Array of strings_
+  "results": Array of $result,
+  "success": boolean,
+  "errors": Array of $error,
+  "messages": Array of strings
 }
 ```
+
+**$result** is an object _specific to each request_.
 
 **$error** is an object determined with a _CODE_ (integer) and a _MESSAGE_ (string) :
 
