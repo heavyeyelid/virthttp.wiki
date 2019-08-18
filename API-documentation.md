@@ -22,7 +22,7 @@ Requests generally formatted as follows:
 
 #### Auth-Username cURL _(example)_
 ```bash
-curl -X GET "http://127.0.0.1:8081/libvirt/domains/by_uuid/14" \
+curl -X GET "http://127.0.0.1:8081/libvirt/domains/by-uuid/14" \
      -H "Content-Type:application/json" \
      -H "X-Auth-Key:1234567893feefc5f0q5000bfo0c38d90bbeb" \
      -H "X-Auth-Username:smith"
@@ -30,7 +30,7 @@ curl -X GET "http://127.0.0.1:8081/libvirt/domains/by_uuid/14" \
 
 #### User-Service cURL _(example)_
 ```bash
-curl -X GET "http://127.0.0.1:8081/libvirt/domains/by_uuid/14" \
+curl -X GET "http://127.0.0.1:8081/libvirt/domains/by-uuid/14" \
      -H "Content-Type:application/json" \
      -H "X-Auth-Key:1234567893feefc5f0q5000bfo0c38d90bbeb" \
      -H "X-Auth-User-Service-Key:v1.0-e24fd090c02efcfecb4de8f4ff24..."
@@ -43,6 +43,28 @@ Each response is a JSON object. The data request is wrapped in the `RESULT` tag.
 An error object will contain an integer `CODE` field and a `MESSAGE`
 
 Date fields will always be in UTC ISO-8601 format, including microseconds.
+
+#### JSon type response
+
+```json
+{
+  "results": _Array of objects_,
+  "success": _boolean_,
+  "errors": _Array of $error_,
+  "messages": _Array of strings_
+}
+```
+
+**$error** is an object determined with a _CODE_ (integer) and a _MESSAGE_ (string) :
+
+```json
+{
+  "code": _integer_,
+  "message": _string_
+}
+```
+
+For a list of errors, see [Errors](https://github.com/ShinoYasx/HeavyEyelid/wiki/Errors).
 
 ### Success Response _(example)_
 ```json
