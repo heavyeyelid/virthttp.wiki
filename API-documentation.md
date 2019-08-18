@@ -20,7 +20,7 @@ Requests must be sent over HTTP with any payload formatted in JSON. All requests
 Requests generally formatted as follows:
 > `GET object/:id_type/:object_id`
 
-### Auth-Username cURL _(example)_
+#### Auth-Username cURL _(example)_
 ```bash
 curl -X GET "http://127.0.0.1:8081/libvirt/domains/by_uuid/14" \
      -H "Content-Type:application/json" \
@@ -28,7 +28,7 @@ curl -X GET "http://127.0.0.1:8081/libvirt/domains/by_uuid/14" \
      -H "X-Auth-Username:smith"
 ```
 
-### User-Service cURL _(example)_
+#### User-Service cURL _(example)_
 ```bash
 curl -X GET "http://127.0.0.1:8081/libvirt/domains/by_uuid/14" \
      -H "Content-Type:application/json" \
@@ -139,6 +139,34 @@ curl -X GET "http://127.0.0.1:8081/libvirt/domains/by-uuid/4dea22b3-1d52-d8f3-25
      -H "X-Auth-Username:smith"
 ```
 
+### Domains XML description
+
+> `GET domains/:identifier_type/:identifier/xml_desc`
+
+Return the XML description of _:identifier_ as a string.
+
+#### cURL _(example)_
+
+```bash
+curl -X GET "http://127.0.0.1:8081/libvirt/domains/by-uuid/4dea22b3-1d52-d8f3-2516-782e98ab3fa0/xml_desc" \
+     -H "Content-Type:application/json" \
+     -H "X-Auth-Key:1234567893feefc5f0q5000bfo0c38d90bbeb" \
+     -H "X-Auth-Username:smith"
+```
+
+#### JSon return example
+
+```json
+{
+  "results": [
+    "<domain>...</domain>"
+  ],
+  "success": true,
+  "errors": [],
+  "messages": []
+}
+```
+
 ## Manage domains
 > `PATCH domains/:identifier_type/:identifier`
 
@@ -225,7 +253,7 @@ _N.B. : In this example, the array is useless, it serves only for example purpos
 
 The request can contain embedded args to specify options. See [Delete flags](https://github.com/ShinoYasx/HeavyEyelid/wiki/Flags#delete-flags). These options may be required, e.g., if your domain has NVRAM, you have to specify if you want to keep the NVRAM file or delete it.
 
-### cURL _(example)_
+#### cURL _(example)_
 ```bash
 curl -X PATCH "http://127.0.0.1:8081/libvirt/domains/by-name/debian-vm?options=keep_nvram" \
      -H "Content-Type:application/json" \
