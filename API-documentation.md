@@ -46,25 +46,21 @@ Date fields will always be in UTC ISO-8601 format, including microseconds.
 
 #### JSon type response
 
-```json
-{
-  "results": Array of $result,
-  "success": boolean,
-  "errors": Array of $error,
-  "messages": Array of strings
-}
-```
+> { <br/>
+> &nbsp;&nbsp;"results": _Array of $result_, <br/>
+> &nbsp;&nbsp;"success": _boolean_, <br/>
+> &nbsp;&nbsp;"errors": _Array of $error_, <br/>
+> &nbsp;&nbsp;"messages": _Array of strings_ <br/>
+> }
 
 **$result** is an object _specific to each request_.
 
 **$error** is an object determined with a _CODE_ (integer) and a _MESSAGE_ (string) :
 
-```json
-{
-  "code": _integer_,
-  "message": _string_
-}
-```
+> { <br/>
+>   &nbsp;&nbsp;"code": _integer_,<br/>
+>   &nbsp;&nbsp;"message": _string_<br/>
+> }
 
 For a list of errors, see [Errors](https://github.com/ShinoYasx/HeavyEyelid/wiki/Errors).
 
