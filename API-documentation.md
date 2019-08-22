@@ -62,7 +62,7 @@ Date fields will always be in UTC ISO-8601 format, including microseconds.
 >   &nbsp;&nbsp;"message": _string_<br/>
 > }
 
-For a list of errors, see [Errors](https://github.com/ShinoYasx/HeavyEyelid/wiki/Errors).
+For a list of errors, see [Errors](https://github.com/heavyeyelid/virthttp/wiki/Errors).
 
 ### Success Response _(example)_
 ```json
@@ -110,7 +110,7 @@ List, search, sort, and filter your domains
 
 | Name _type_ | Description _example_ | Constraints |
 | ----------- | --------------------- | ----------- |
-| state _number_ **or** _string_ | Domain state _Running_ | See [Status flags](https://github.com/ShinoYasx/HeavyEyelid/wiki/Flags#status-flags) |
+| state _number_ **or** _string_ | Domain state _Running_ | See [Status flags](https://github.com/heavyeyelid/virthttp/wiki/Flags#status-flags) |
 | active _boolean_ | Activity specifier | _true_ or _false_ |
 | persistent _boolean_ | Persistence specifier | _true_ or _false_ |
 | managed_save _boolean_ | Save management policy specifier | _true_ or _false_ |
@@ -210,7 +210,7 @@ The JSon data can be an _obect_ or an _array of objects_ if you need to compose 
 }
 ```
 
-For flags, see [Power management flags](https://github.com/ShinoYasx/HeavyEyelid/wiki/Flags#power-management-flags).
+For flags, see [Power management flags](https://github.com/heavyeyelid/virthttp/wiki/Flags#power-management-flags).
 
 If no flags are specified, using no flag.
 
@@ -271,7 +271,7 @@ _N.B. : In this example, the array is useless, it serves only for example purpos
 
 > `DELETE domains/:identifier_type/:identifier:options`
 
-The request can contain embedded args to specify options. See [Delete flags](https://github.com/ShinoYasx/HeavyEyelid/wiki/Flags#delete-flags). These options may be required, e.g., if your domain has NVRAM, you have to specify if you want to keep the NVRAM file or delete it.
+The request can contain embedded args to specify options. See [Delete flags](https://github.com/heavyeyelid/virthttp/wiki/Flags#delete-flags). These options may be required, e.g., if your domain has NVRAM, you have to specify if you want to keep the NVRAM file or delete it.
 
 #### cURL _(example)_
 ```bash
