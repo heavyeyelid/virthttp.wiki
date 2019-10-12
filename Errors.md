@@ -7,6 +7,10 @@
 | 1          | Bad X-Auth-Key |
 | 2          | Bad URL |
 | 3          | Bad request |
+| 4          | No subsystem |
+| 5          | Bad subsystem |
+| 6          | Subsystem requires parameters |
+| 7          | Bad subsystem parameter |
 | 122        | Bad action |
 | 123        | Unknown action |
 
