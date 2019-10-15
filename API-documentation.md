@@ -9,12 +9,17 @@ The default base URL for all the HTTP endpoints is:
 # Requests
 Requests must be sent over HTTP with any payload formatted in JSON. All requests must include both `X-AUTH-KEY` and `X-AUTH-USERNAME` headers to authenticate. Requests that use `X-AUTH-USER-SERVICE-KEY` can use that instead of the Auth-Key and Auth-Username headers.
 
-## Required parameters
+## Required headers
 | Name | Format | Description |
 | ---- | ------ | ----------- |
 | API Key | X-Auth-Key | API key located in config.ini |
 | Username | X-Auth-Username | Username associated with a user of group libvirt and kvm |
 | User Service Key | X-Auth-User-Service-Key | Special API key good for restricted set of endpoints |
+
+## Optional headers
+| Name | Format | Description |
+| ---- | ------ | ----------- |
+| Packet ID | X-Packet-ID | An identifier which will be replicated in the response |
 
 ## Example request
 Requests generally formatted as follows:
