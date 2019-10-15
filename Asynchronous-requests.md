@@ -7,7 +7,7 @@ They allow the client to make requests that would otherwise timeout the HTTP con
 
 Over HTTP, making a request async is simply adding `?async=true` at the end of the query 
 On success, the server will reply with an identifier.  
- This identifier can then be used to retrieve the response, by means of `GET /async/$identifier`  
- HTTP 404 will be sent back if there is no task with the provided identifier.  
- HTTP 102 will be sent back if the task is still in progress.  
-HTTP 200 will be sent back with the response body otherwise.  
+This identifier can then be used to retrieve the response, by means of `GET /async/$identifier`  
+HTTP 404 will be sent back if there is no task with the provided identifier.  
+HTTP 102 will be sent back if the task is still in progress.  
+HTTP 302 will be sent back with the response body otherwise.  
