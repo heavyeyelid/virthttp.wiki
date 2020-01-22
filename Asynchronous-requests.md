@@ -5,7 +5,7 @@ They allow the client to make requests that would otherwise timeout the HTTP con
 
 ## HTTP
 
-Over HTTP, making a request async is simply adding `?async=true` at the end of the query 
+Over HTTP, making a request async is simply adding `?async=true` at the end of the query.  
 On success, the server will reply with an identifier.  
 This identifier can then be used to retrieve the response, by means of `GET /async/$identifier`  
 HTTP 404 will be sent back if there is no task with the provided identifier.  
